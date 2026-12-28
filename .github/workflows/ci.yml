@@ -30,6 +30,15 @@ jobs:
           --db ${{ runner.temp }}/assurance.sqlite
           --output validation/ci/assurance-shadow.json
       - run: python scripts/verify_assurance.py validation/ci/assurance-shadow.json
+      - run: >-
+          python -m ksentinel.assurance.cli replay-independent
+          --records research/assurance/independent-records.jsonl
+          --output validation/ci/independent-shadow.json
+      - run: python scripts/verify_independent_assurance.py validation/ci/independent-shadow.json
+      - run: >-
+          python scripts/benchmark_assurance_serving.py
+          --records research/assurance/independent-records.jsonl
+          --output validation/ci/assurance-serving.json
       - run: python -m pip check
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
