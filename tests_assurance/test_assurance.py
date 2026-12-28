@@ -27,6 +27,18 @@ class Scripted:
 
 
 class Contracts(unittest.TestCase):
+    def test_local_serving_never_calls_a_down_provider(self):
+        class Down:
+            def complete(self, messages):
+                raise AssertionError("unexpected provider call")
+
+        request = BASE | {"acceleration": 2, "sampling_pattern": "equispaced"}
+        result = interpret(request, Down())
+        self.assertEqual(result["reason"], "historical_high_error_stratum")
+        self.assertEqual(result["model_status"], "not_called")
+        self.assertEqual(interpret(request | {"sampling_pattern": "random"})["route"], "audit_only")
+        self.assertEqual(interpret(request | {"sampling_pattern": "arbitrary"})["route"], "invalid_input")
+
     def test_adversarial_corpus(self):
         fixtures = checks()
         self.assertGreaterEqual(len(fixtures), 34)
@@ -41,7 +53,7 @@ class Contracts(unittest.TestCase):
         raw = json.dumps({"choices": [{"message": {"content": "{\"claim_ids\":[\"audit_scope\",\"unflagged\"]}"}}],
                           "usage": {"prompt_tokens": 12, "completion_tokens": 7}}).encode()
         with patch.object(adapter.opener, "open", side_effect=[fault, io.BytesIO(raw)]) as send, patch("time.sleep"):
-            result = interpret(BASE, adapter)
+            result = interpret(BASE, adapter, experimental_model_ordering=True)
         self.assertEqual(send.call_count, 2)
         self.assertEqual(result["model_status"], "validated")
         self.assertEqual(result["telemetry"]["attempts"], 2)
@@ -52,7 +64,7 @@ class Contracts(unittest.TestCase):
         adapter = ChatEndpoint("https://example.invalid/completions", "test-model")
         fault = HTTPError(adapter.url, 401, "unauthorized", Message(), None)
         with patch.object(adapter.opener, "open", side_effect=fault) as send:
-            result = interpret(BASE, adapter)
+            result = interpret(BASE, adapter, experimental_model_ordering=True)
         self.assertEqual(send.call_count, 1)
         self.assertEqual(result["model_status"], "provider_http_401")
         self.assertEqual(result["claims"], interpret(BASE)["claims"])
@@ -65,14 +77,14 @@ class Contracts(unittest.TestCase):
         self.assertIsNone(handler.redirect_request(None, None, 302, None, headers, headers["Location"]))
         fault = HTTPError(adapter.url, 302, "redirect", headers, None)
         with patch.object(adapter.opener, "open", side_effect=fault) as send:
-            result = interpret(BASE, adapter)
+            result = interpret(BASE, adapter, experimental_model_ordering=True)
         self.assertEqual(send.call_count, 1)
         self.assertEqual(result["model_status"], "provider_http_302")
 
     def test_oversized_response(self):
         adapter = ChatEndpoint("https://example.invalid/completions", "test-model")
         with patch.object(adapter.opener, "open", return_value=io.BytesIO(b"x" * 131073)):
-            result = interpret(BASE, adapter)
+            result = interpret(BASE, adapter, experimental_model_ordering=True)
         self.assertEqual(result["model_status"], "provider_response_too_large")
 
     def test_single_call_cost_from_provider_metering(self):
@@ -168,7 +180,7 @@ class Contracts(unittest.TestCase):
             def complete(self, messages):
                 raise ModelError("timeout", {"attempts": 1})
 
-        result = interpret(BASE, Down())
+        result = interpret(BASE, Down(), experimental_model_ordering=True)
         self.assertEqual(result["model_status"], "timeout")
         self.assertEqual(result["claims"], interpret(BASE)["claims"])
 

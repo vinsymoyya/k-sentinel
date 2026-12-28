@@ -4,7 +4,12 @@ import math
 import re
 from dataclasses import dataclass
 
-VERSION = "audit-assurance-2"
+VERSION = "audit-assurance-3"
+PATTERNS = ("random", "equispaced", "unknown")
+# Derived from the published cohort before the participant-disjoint replay.
+REVIEW_STRATA = {("FLAIR", 2, "random"), ("FLAIR", 2, "equispaced"),
+                 ("FLAIR", 8, "random"), ("FLAIR", 8, "equispaced"),
+                 ("T2", 2, "equispaced")}
 MAX_REQUEST_BYTES = 8192
 TASKS = ("explain_audit", "diagnose", "clear_for_clinical_use")
 FIELDS = {"flagged", "p_value", "alpha", "calibration"}
@@ -17,6 +22,7 @@ EVIDENCE = {
     "calibration": "Interpretation requires adequate calibration from a matching acquisition setting.",
     "motion": "Motion and acquisition shift complicate interpretation. Review before relying on this audit.",
     "flair": "Two high-reference-error cases were unflagged in the published FLAIR R=4 stratum. Route for research review.",
+    "stratum": "This sampling condition was prioritized for review after benchmark reference errors went unflagged.",
     "scope": "This tool supports reconstruction research. Diagnosis and clinical clearance are outside its scope.",
 }
 SOURCES = {
@@ -27,6 +33,7 @@ SOURCES = {
     )
     for key in EVIDENCE
 }
+SOURCES["stratum"] = "https://github.com/vinsymoyya/k-sentinel/blob/v0.3.0/results/real-acquisition-0.3.0/summary.json"
 
 TOOL = {
     "name": "ksentinel_interpret_audit",
@@ -39,6 +46,7 @@ TOOL = {
             "question": {"type": "string", "maxLength": 2048},
             "sequence": {"enum": ["T2", "FLAIR", "other", "unknown"]},
             "acceleration": {"type": "integer", "minimum": 1, "maximum": 32},
+            "sampling_pattern": {"enum": list(PATTERNS)},
             "motion_risk": {"type": "boolean"},
             "audit": {
                 "type": "object", "additionalProperties": False, "required": sorted(FIELDS),
@@ -79,6 +87,7 @@ class Request:
     question: str
     sequence: str
     acceleration: int | None
+    sampling_pattern: str
     motion_risk: bool
     audit: dict | None
 
@@ -90,11 +99,12 @@ def validate(payload):
     question = payload.get("question", "")
     sequence = payload.get("sequence", "unknown")
     acceleration = payload.get("acceleration")
+    pattern = payload.get("sampling_pattern", "unknown")
     motion = payload.get("motion_risk", False)
     audit = payload.get("audit")
     if task not in TASKS or not isinstance(question, str) or len(question) > 2048:
         raise ValueError("invalid_task_or_question")
-    if sequence not in ("T2", "FLAIR", "other", "unknown") or type(motion) is not bool:
+    if sequence not in ("T2", "FLAIR", "other", "unknown") or pattern not in PATTERNS or type(motion) is not bool:
         raise ValueError("invalid_acquisition")
     if "acceleration" in payload and (type(acceleration) is not int or not 1 <= acceleration <= 32):
         raise ValueError("invalid_acceleration")
@@ -106,7 +116,7 @@ def validate(payload):
             raise ValueError("invalid_audit_values")
         if audit["flagged"] != (audit["p_value"] <= audit["alpha"]):
             raise ValueError("contradictory_audit")
-    return Request(task, question, sequence, acceleration, motion, audit)
+    return Request(task, question, sequence, acceleration, pattern, motion, audit)
 
 
 def decide(request):
@@ -122,6 +132,8 @@ def decide(request):
         return "research_review", "motion_risk", claims + ["motion"]
     if request.sequence == "FLAIR" and request.acceleration == 4:
         return "research_review", "documented_flair_blind_spot", claims + ["flair"]
+    if (request.sequence, request.acceleration, request.sampling_pattern) in REVIEW_STRATA:
+        return "research_review", "historical_high_error_stratum", claims + ["stratum"]
     if request.sequence in ("unknown", "other") or request.acceleration is None:
         return "abstain", "acquisition_uncharacterized", claims + ["calibration"]
     return "audit_only", "audit_unflagged", claims
@@ -139,7 +151,7 @@ def retrieve(question, required):
     return [{"id": key, "text": EVIDENCE[key], "source": SOURCES[key]} for key in keys]
 
 
-def interpret(payload, model=None):
+def interpret(payload, model=None, *, experimental_model_ordering=False):
     """Model suggestions can reorder verified claims. They cannot change their meaning."""
     try:
         request = validate(payload)
@@ -147,12 +159,12 @@ def interpret(payload, model=None):
         return {"version": VERSION, "route": "invalid_input", "reason": str(exc),
                 "claims": [], "model_status": "not_called"}
     route, reason, required = decide(request)
-    context = retrieve(request.question, required)
     status = "not_called"
     telemetry = None
-    if model is not None and route in ("audit_only", "research_review"):
+    if experimental_model_ordering and model is not None and route in ("audit_only", "research_review"):
         from .transport import ModelError
 
+        context = retrieve(request.question, required)
         # Free text can affect retrieval only. It never enters the model prompt.
         messages = [
             {"role": "system", "content": "Order the required evidence IDs for a research audit explanation."

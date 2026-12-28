@@ -2,6 +2,8 @@
 
 This research tool turns a K-Sentinel reconstruction audit into a structured explanation and a review route. It runs locally as a Python function, a CLI, or a read-only MCP tool. An optional chat-completions model can order approved evidence. The numerical audit and the routing rules remain functions of the supplied measurements and metadata.
 
+The [participant-disjoint follow-up](INDEPENDENT_RESULTS.md) investigates the 72 misses from the first policy. The current serving path is local and independent of provider health. The [historical miss ledger](historical-miss-audit.json) gives the outcome for each prior miss. The 90-day study below describes the archived v2 baseline.
+
 ## Use the tool
 
 ```sh
@@ -24,7 +26,7 @@ The MCP extra requires Python 3.11 or later. Register `k-sentinel-mcp` as a loca
 }
 ```
 
-A host with function calling can register the exported schema and call `ksentinel.assurance.policy.interpret(arguments)`, or send the JSON to `k-sentinel-assurance interpret -`. The MCP server always uses the local deterministic mode. The CLI and Python function also support an optional model adapter. The tested adapter uses [Ollama's chat-completions API](https://docs.ollama.com/api/openai-chat-completions). Other models can implement the Python `complete(messages)` contract and return a `Completion` or raise a `ModelError`.
+A host with function calling can register the exported schema and call `ksentinel.assurance.policy.interpret(arguments)`, or send the JSON to `k-sentinel-assurance interpret -`. Send the observed `sampling_pattern` (`random` or `equispaced`) to activate pattern-specific review rules. The MCP server always uses the local deterministic mode. For experimental evidence ordering, the CLI can explicitly configure an endpoint and Python callers can set `experimental_model_ordering=True`. That experiment has separate latency and availability. The tested adapter uses [Ollama's chat-completions API](https://docs.ollama.com/api/openai-chat-completions). Other models can implement the Python `complete(messages)` contract and return a `Completion` or raise a `ModelError`.
 
 ```sh
 k-sentinel-assurance interpret research/assurance/example.json \

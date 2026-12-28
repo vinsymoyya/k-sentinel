@@ -50,7 +50,8 @@ def batch_run(args, model):
                     or item_id in seen):
                 raise ValueError("invalid or repeated batch item ID")
             seen.add(item_id)
-            result = persist(conn, args.run_id, item_id, record["request"], lambda item: interpret(item, model))
+            result = persist(conn, args.run_id, item_id, record["request"], lambda item: interpret(
+                item, model, experimental_model_ordering=model is not None))
             print(json.dumps({"id": item_id, "result": result}, allow_nan=False), flush=True)
 
 
@@ -67,6 +68,7 @@ def main(argv=None):
     audit.add_argument("--calibration", choices=("matched", "unknown", "shifted"), default="unknown")
     audit.add_argument("--sequence", choices=("T2", "FLAIR", "other", "unknown"), default="unknown")
     audit.add_argument("--acceleration", type=int)
+    audit.add_argument("--sampling-pattern", choices=("random", "equispaced", "unknown"), default="unknown")
     audit.add_argument("--motion-risk", action="store_true")
     batch = sub.add_parser("batch", help="resume structured JSONL work from a SQLite checkpoint")
     batch.add_argument("input", type=Path)
@@ -78,6 +80,9 @@ def main(argv=None):
     sim.add_argument("--records", type=Path, required=True)
     sim.add_argument("--output", type=Path, required=True)
     sim.add_argument("--db", type=Path, required=True)
+    replay = sub.add_parser("replay-independent", help="run the participant-disjoint 90-day evaluation")
+    replay.add_argument("--records", type=Path, required=True)
+    replay.add_argument("--output", type=Path, required=True)
     judge = sub.add_parser("judge", help="compare published and optionally live judges with human votes")
     judge.add_argument("--human", type=Path, required=True)
     judge.add_argument("--published", type=Path, required=True)
@@ -116,7 +121,8 @@ def main(argv=None):
                 payload = strict_json(raw)
             except (ValueError, RecursionError):
                 payload = None
-            result = interpret(payload, endpoint(args) if args.model else None)
+            result = interpret(payload, endpoint(args) if args.model else None,
+                               experimental_model_ordering=bool(args.model))
         elif args.command == "from-npz":
             import numpy as np
             from ksentinel.audit import audit_reconstruction
@@ -125,6 +131,7 @@ def main(argv=None):
                 measured = audit_reconstruction(*(item[key] for key in (
                     "candidate", "columns", "audit_values", "calibration_scores", "sigma")), alpha=args.alpha)
             payload = {"task": "explain_audit", "sequence": args.sequence, "motion_risk": args.motion_risk,
+                       "sampling_pattern": args.sampling_pattern,
                        "audit": {key: measured[key] for key in ("p_value", "flagged", "alpha")}}
             if args.acceleration is not None:
                 payload["acceleration"] = args.acceleration
@@ -137,6 +144,10 @@ def main(argv=None):
             from .simulation import simulate
 
             result = simulate(args.records, args.output, args.db)
+        elif args.command == "replay-independent":
+            from .independent import replay
+
+            result = replay(args.records, args.output)
         elif args.command == "judge":
             from .judging import local_agreement, published_agreement
             from hashlib import sha256

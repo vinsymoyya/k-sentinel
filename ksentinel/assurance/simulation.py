@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 
 from .judging import grouped_interval
-from .policy import VERSION, decide, interpret, validate
+from .policy import decide, interpret, validate
 from .redteam import checks
 from .store import canonical, configure, database, persist, record_feedback
 from .transport import Completion, ModelError
@@ -124,7 +124,7 @@ def _record(payload, day, ticket, arm, model_enabled):
         return {"route": "research_review" if payload["audit"]["flagged"] else "audit_only",
                 "reason": "audit_flag_only", "model_status": "not_called"}
     model = SimulatedProvider(day, ticket) if model_enabled else None
-    return interpret(payload, model)
+    return interpret(payload, model, experimental_model_ordering=True)
 
 
 def _within_miss_limit(missed, high):
@@ -156,7 +156,7 @@ def simulate(records: Path, output: Path, db: Path):
     if not all(for_pool.values()):
         raise ValueError("replay requires T2, FLAIR and motion-risk cohorts")
     identity = {"seed": SEED, "days": DAYS, "items_per_day": DAILY_ITEMS,
-                "records_sha256": hashlib.sha256(records.read_bytes()).hexdigest(), "version": VERSION}
+                "records_sha256": hashlib.sha256(records.read_bytes()).hexdigest(), "version": "audit-assurance-2"}
     db.parent.mkdir(parents=True, exist_ok=True)
     with database(db) as conn:
         configure(conn, RUN, identity)
