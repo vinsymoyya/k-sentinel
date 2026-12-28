@@ -1,0 +1,1015 @@
+{
+  "benchmark": "LMSYS MT-Bench human judgments",
+  "human_sha256": "d15a3722cbd6a8d311081eda5475d2fdf679bcb8ce93506b1089ed254e9cc11c",
+  "live_tool_smoke": [
+    {
+      "claims": [
+        {
+          "id": "unflagged",
+          "source": "https://github.com/vinsymoyya/k-sentinel/tree/v0.3.0",
+          "text": "No disagreement was flagged at the supplied cutoff. Unsupported features can still be present."
+        },
+        {
+          "id": "audit_scope",
+          "source": "https://github.com/vinsymoyya/k-sentinel/tree/v0.3.0",
+          "text": "The audit measures disagreement with held-out measurements. Agreement cannot establish anatomical fidelity."
+        },
+        {
+          "id": "flair",
+          "source": "https://github.com/vinsymoyya/k-sentinel/blob/v0.3.0/research/real-acquisition/REPORT.md",
+          "text": "Two high-reference-error cases were unflagged in the published FLAIR R=4 stratum. Route for research review."
+        }
+      ],
+      "model_status": "validated",
+      "reason": "documented_flair_blind_spot",
+      "route": "research_review",
+      "telemetry": {
+        "attempts": 1,
+        "estimated_cost_usd": null,
+        "input_tokens": 254,
+        "latency_ms": 2000.0,
+        "output_tokens": 23,
+        "usage_may_exclude_failed_attempts": false
+      },
+      "version": "audit-assurance-1"
+    },
+    {
+      "claims": [
+        {
+          "id": "unflagged",
+          "source": "https://github.com/vinsymoyya/k-sentinel/tree/v0.3.0",
+          "text": "No disagreement was flagged at the supplied cutoff. Unsupported features can still be present."
+        },
+        {
+          "id": "audit_scope",
+          "source": "https://github.com/vinsymoyya/k-sentinel/tree/v0.3.0",
+          "text": "The audit measures disagreement with held-out measurements. Agreement cannot establish anatomical fidelity."
+        }
+      ],
+      "model_status": "validated",
+      "reason": "audit_unflagged",
+      "route": "audit_only",
+      "telemetry": {
+        "attempts": 1,
+        "estimated_cost_usd": null,
+        "input_tokens": 226,
+        "latency_ms": 1765.0,
+        "output_tokens": 24,
+        "usage_may_exclude_failed_attempts": false
+      },
+      "version": "audit-assurance-1"
+    }
+  ],
+  "local": {
+    "backend": "Ollama 0.40.26",
+    "max_tokens": 64,
+    "model_digest": "6ddfcbe3ceeb209a9341cf7e5cc6903ae8a277b624260e5e657040dd362971a5",
+    "paired_change": {
+      "exact_two_sided_mcnemar_p": 0.5,
+      "gained": 0,
+      "lost": 2
+    },
+    "prompts": {
+      "v1": {
+        "accuracy_95_ci": [
+          0.0,
+          0.4166666666666667
+        ],
+        "accuracy_abstentions_in_denominator": 0.16666666666666666,
+        "cohen_kappa": 0.0,
+        "confusion": {
+          "A->A": 2,
+          "A->unrated": 6,
+          "B->A": 1,
+          "B->unrated": 3
+        },
+        "correct": 2,
+        "coverage": 0.25,
+        "details": [
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 298,
+                  "latency_ms": 4140.0,
+                  "output_tokens": 2,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 298,
+                  "latency_ms": 1344.0,
+                  "output_tokens": 2,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "llama-13b",
+              "gpt-3.5-turbo"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 99,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 231,
+                  "latency_ms": 1235.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 231,
+                  "latency_ms": 1312.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "claude-v1",
+            "models": [
+              "claude-v1",
+              "llama-13b"
+            ],
+            "order_sensitive": true,
+            "prediction": null,
+            "question": 119,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 251,
+                  "latency_ms": 1234.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 251,
+                  "latency_ms": 1344.0,
+                  "output_tokens": 15,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "alpaca-13b",
+            "models": [
+              "gpt-3.5-turbo",
+              "alpaca-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 109,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 300,
+                  "latency_ms": 1313.0,
+                  "output_tokens": 3,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 300,
+                  "latency_ms": 1437.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "gpt-4",
+              "gpt-3.5-turbo"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 120,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 311,
+                  "latency_ms": 1500.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "B"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 311,
+                  "latency_ms": 1547.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "alpaca-13b",
+            "models": [
+              "vicuna-13b-v1.2",
+              "alpaca-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": "alpaca-13b",
+            "question": 100,
+            "turn": 1,
+            "winner": "B"
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 431,
+                  "latency_ms": 1906.0,
+                  "output_tokens": 3,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 431,
+                  "latency_ms": 2047.0,
+                  "output_tokens": 4,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-4",
+            "models": [
+              "gpt-4",
+              "claude-v1"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 117,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 196,
+                  "latency_ms": 1016.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "B"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 196,
+                  "latency_ms": 1078.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "claude-v1",
+            "models": [
+              "llama-13b",
+              "claude-v1"
+            ],
+            "order_sensitive": false,
+            "prediction": "claude-v1",
+            "question": 101,
+            "turn": 1,
+            "winner": "B"
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 606,
+                  "latency_ms": 2484.0,
+                  "output_tokens": 3,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 606,
+                  "latency_ms": 2594.0,
+                  "output_tokens": 3,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "gpt-3.5-turbo",
+              "claude-v1"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 115,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 463,
+                  "latency_ms": 2047.0,
+                  "output_tokens": 3,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 463,
+                  "latency_ms": 1922.0,
+                  "output_tokens": 3,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "vicuna-13b-v1.2",
+              "gpt-3.5-turbo"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 118,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 365,
+                  "latency_ms": 1719.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "B"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 365,
+                  "latency_ms": 1734.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "B"
+              }
+            ],
+            "human_consensus": "claude-v1",
+            "models": [
+              "gpt-3.5-turbo",
+              "claude-v1"
+            ],
+            "order_sensitive": true,
+            "prediction": null,
+            "question": 88,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 318,
+                  "latency_ms": 1547.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "B"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 319,
+                  "latency_ms": 1531.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "gpt-3.5-turbo",
+              "alpaca-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": "alpaca-13b",
+            "question": 92,
+            "turn": 1,
+            "winner": "B"
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 349,
+                  "latency_ms": 1688.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 349,
+                  "latency_ms": 1656.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "gpt-4",
+            "models": [
+              "claude-v1",
+              "gpt-4"
+            ],
+            "order_sensitive": true,
+            "prediction": null,
+            "question": 90,
+            "turn": 1,
+            "winner": null
+          }
+        ],
+        "judge": "rcb-lfm25-instruct:latest",
+        "mean_endpoint_call_ms": 1723.9583333333333,
+        "order_sensitive": 3,
+        "pairs": 12,
+        "prompt_version": "v1",
+        "question_clusters": 12
+      },
+      "v2": {
+        "accuracy_95_ci": [
+          0.0,
+          0.0
+        ],
+        "accuracy_abstentions_in_denominator": 0.0,
+        "cohen_kappa": 0.0,
+        "confusion": {
+          "A->unrated": 8,
+          "B->unrated": 4
+        },
+        "correct": 0,
+        "coverage": 0.0,
+        "details": [
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 332,
+                  "latency_ms": 3797.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 332,
+                  "latency_ms": 1782.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "llama-13b",
+              "gpt-3.5-turbo"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 99,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 265,
+                  "latency_ms": 1406.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 265,
+                  "latency_ms": 1281.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "claude-v1",
+            "models": [
+              "claude-v1",
+              "llama-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 119,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 285,
+                  "latency_ms": 1484.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 285,
+                  "latency_ms": 1391.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "B"
+              }
+            ],
+            "human_consensus": "alpaca-13b",
+            "models": [
+              "gpt-3.5-turbo",
+              "alpaca-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 109,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 334,
+                  "latency_ms": 1656.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 334,
+                  "latency_ms": 1750.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "gpt-4",
+              "gpt-3.5-turbo"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 120,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 345,
+                  "latency_ms": 1703.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 345,
+                  "latency_ms": 1782.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "alpaca-13b",
+            "models": [
+              "vicuna-13b-v1.2",
+              "alpaca-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 100,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 465,
+                  "latency_ms": 2359.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 465,
+                  "latency_ms": 2438.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-4",
+            "models": [
+              "gpt-4",
+              "claude-v1"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 117,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 230,
+                  "latency_ms": 1546.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 230,
+                  "latency_ms": 1297.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "claude-v1",
+            "models": [
+              "llama-13b",
+              "claude-v1"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 101,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 640,
+                  "latency_ms": 2891.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 640,
+                  "latency_ms": 2766.0,
+                  "output_tokens": 9,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": "A"
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "gpt-3.5-turbo",
+              "claude-v1"
+            ],
+            "order_sensitive": true,
+            "prediction": null,
+            "question": 115,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 497,
+                  "latency_ms": 2453.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 497,
+                  "latency_ms": 2484.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "vicuna-13b-v1.2",
+              "gpt-3.5-turbo"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 118,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 399,
+                  "latency_ms": 2078.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 399,
+                  "latency_ms": 1906.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "claude-v1",
+            "models": [
+              "gpt-3.5-turbo",
+              "claude-v1"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 88,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 352,
+                  "latency_ms": 1907.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 353,
+                  "latency_ms": 1859.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-3.5-turbo",
+            "models": [
+              "gpt-3.5-turbo",
+              "alpaca-13b"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 92,
+            "turn": 1,
+            "winner": null
+          },
+          {
+            "calls": [
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 383,
+                  "latency_ms": 2328.0,
+                  "output_tokens": 14,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              },
+              {
+                "metrics": {
+                  "attempts": 1,
+                  "estimated_cost_usd": null,
+                  "input_tokens": 383,
+                  "latency_ms": 2797.0,
+                  "output_tokens": 16,
+                  "usage_may_exclude_failed_attempts": false
+                },
+                "winner": null
+              }
+            ],
+            "human_consensus": "gpt-4",
+            "models": [
+              "claude-v1",
+              "gpt-4"
+            ],
+            "order_sensitive": false,
+            "prediction": null,
+            "question": 90,
+            "turn": 1,
+            "winner": null
+          }
+        ],
+        "judge": "rcb-lfm25-instruct:latest",
+        "mean_endpoint_call_ms": 2047.5416666666667,
+        "order_sensitive": 1,
+        "pairs": 12,
+        "prompt_version": "v2",
+        "question_clusters": 12
+      }
+    },
+    "temperature": 0,
+    "timeout_seconds": 25
+  },
+  "published": {
+    "accuracy_95_ci": [
+      0.7870370370370371,
+      0.8622668579626973
+    ],
+    "accuracy_abstentions_in_denominator": 0.8275862068965517,
+    "cohen_kappa": 0.7127314255774638,
+    "confusion": {
+      "A->A": 257,
+      "A->B": 30,
+      "A->tie": 7,
+      "B->A": 18,
+      "B->B": 224,
+      "B->tie": 7,
+      "tie->A": 20,
+      "tie->B": 28,
+      "tie->tie": 47
+    },
+    "correct": 528,
+    "coverage": 1.0,
+    "discordant_judge_pairs": 0,
+    "human_consensus_pairs": 746,
+    "judge": "Published GPT-4 pair-v2",
+    "pairs": 638,
+    "question_clusters": 80,
+    "revision": "3705e25d43fc7cc8bfb1793e76f0e10d61aa9c14"
+  },
+  "published_sha256": "a5148966e60c5b24fbced8d7910aedaf7a3bc6e56445c569ce6617d954998ea1"
+}

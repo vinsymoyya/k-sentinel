@@ -1,0 +1,12 @@
+{
+  "task": "explain_audit",
+  "question": "What evidence is missing in this FLAIR reconstruction audit?",
+  "sequence": "FLAIR",
+  "acceleration": 4,
+  "audit": {
+    "flagged": false,
+    "p_value": 0.16129,
+    "alpha": 0.05,
+    "calibration": "matched"
+  }
+}
