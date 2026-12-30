@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 459" role="img" aria-labelledby="title desc">
+  <title id="title">From MRI measurements to a research review</title>
+  <desc id="desc">Initial Fourier samples feed the reconstruction. The frozen reconstruction and independent holdout samples feed the calibrated audit. K-Sentinel Assurance uses the audit and acquisition metadata to return a limited explanation, research review, or abstention.</desc>
+  <style>
+    :root {
+      --bg: #101925;
+      --panel: #192637;
+      --ink: #f0f5fe;
+      --muted: #c1cee0;
+      --rule: #6a829d;
+      --initial: #66ddf4;
+      --holdout: #ffcf7b;
+      --tool: #c5b6ff;
+    }
+    text {font-family: 'DejaVu Sans', 'Segoe UI', sans-serif; fill: var(--ink);}
+    .small {font-size: 15px; fill: var(--muted);}
+    .label {font-size: 17px; font-weight: 700;}
+    .box {fill: var(--panel); stroke: var(--rule); stroke-width: 1.3;}
+    .arrow {fill: none; stroke: var(--rule); stroke-width: 2.4; marker-end: url(#arrow);}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8 Z" fill="var(--rule)"/>
+    </marker>
+    <marker id="holdout-arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8 Z" fill="var(--holdout)"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="459" rx="20" fill="var(--bg)"/>
+  <text x="31" y="47" font-size="29" font-weight="700">From MRI measurements to a research review</text>
+  <text x="32" y="74" class="small">Freeze the reconstruction before exposing the independent audit samples.</text>
+
+  <path d="M245 161 H280" class="arrow"/>
+  <path d="M493 161 H532" class="arrow"/>
+  <path d="M763 161 H813" class="arrow"/>
+  <path d="M387 252 H518 Q544 252 555 227 L566 202" fill="none" stroke="var(--holdout)" stroke-width="2.4" marker-end="url(#holdout-arrow)"/>
+
+  <rect x="32" y="122" width="211" height="76" rx="11" class="box"/>
+  <rect x="32" y="122" width="6" height="76" rx="3" fill="var(--initial)"/>
+  <text x="51" y="152" class="label">Initial MRI samples</text>
+  <text x="51" y="177" class="small">Acquired k-space columns</text>
+
+  <rect x="283" y="122" width="208" height="76" rx="11" class="box"/>
+  <text x="300" y="152" class="label">Reconstruct</text>
+  <text x="300" y="177" class="small">CNN or zero fill</text>
+
+  <rect x="535" y="122" width="226" height="76" rx="11" class="box"/>
+  <text x="551" y="152" class="label">Fourier audit</text>
+  <text x="551" y="177" class="small">Residual + matched calibration</text>
+
+  <rect x="815" y="122" width="233" height="76" rx="11" fill="var(--panel)" stroke="var(--tool)" stroke-width="1.6"/>
+  <text x="830" y="152" class="label">Audit Assurance</text>
+  <text x="830" y="177" class="small">Local Python, CLI or MCP</text>
+
+  <rect x="32" y="215" width="355" height="74" rx="11" class="box"/>
+  <rect x="32" y="215" width="6" height="74" rx="3" fill="var(--holdout)"/>
+  <text x="51" y="245" class="label">Independent audit samples</text>
+  <text x="51" y="270" class="small">Kept separate from reconstruction</text>
+
+  <path d="M933 199 V301 H185 V324 M540 301 V324 M895 301 V324" fill="none" stroke="var(--rule)" stroke-width="2"/>
+  <path d="M185 319 V330" class="arrow"/>
+  <path d="M540 319 V330" class="arrow"/>
+  <path d="M895 319 V330" class="arrow"/>
+
+  <g>
+    <rect x="32" y="332" width="307" height="70" rx="11" class="box"/>
+    <text x="50" y="360" class="label">Audit explanation</text>
+    <text x="50" y="384" class="small">Measured disagreement and limits</text>
+    <rect x="387" y="332" width="307" height="70" rx="11" class="box"/>
+    <text x="405" y="360" class="label">Research review</text>
+    <text x="405" y="384" class="small">Audit flag or known risk setting</text>
+    <rect x="742" y="332" width="306" height="70" rx="11" class="box"/>
+    <text x="760" y="360" class="label">Abstain</text>
+    <text x="760" y="384" class="small">Insufficient calibration or context</text>
+  </g>
+  <text x="32" y="431" class="small">An unflagged audit can still miss an unsupported structure.</text>
+</svg>
