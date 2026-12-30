@@ -18,10 +18,27 @@ jobs:
         with:
           python-version: '${{ matrix.python }}'
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install -e ".[learned,real]"
+      - run: python -m pip install -e ".[learned,real,mcp]"
       - run: python scripts/run_validation.py --output validation/ci
       - run: python scripts/run_real_validation.py --output validation/ci/real
       - run: python scripts/verify_real_results.py --output validation/ci/real-study-verification.json
+      - run: python -m unittest discover -s tests_assurance -v
+      - run: python scripts/smoke_assurance_mcp.py
+      - run: >-
+          python -m ksentinel.assurance.cli simulate
+          --records results/real-acquisition-0.3.0/records.jsonl
+          --db ${{ runner.temp }}/assurance.sqlite
+          --output validation/ci/assurance-shadow.json
+      - run: python scripts/verify_assurance.py validation/ci/assurance-shadow.json
+      - run: >-
+          python -m ksentinel.assurance.cli replay-independent
+          --records research/assurance/independent-records.jsonl
+          --output validation/ci/independent-shadow.json
+      - run: python scripts/verify_independent_assurance.py validation/ci/independent-shadow.json
+      - run: >-
+          python scripts/benchmark_assurance_serving.py
+          --records research/assurance/independent-records.jsonl
+          --output validation/ci/assurance-serving.json
       - run: python -m pip check
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

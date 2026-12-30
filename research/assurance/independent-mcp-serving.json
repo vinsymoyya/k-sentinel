@@ -1,0 +1,18 @@
+{
+  "mode": "sequential warm MCP stdio calls, full round trip, excluding process startup",
+  "requests": 240,
+  "python": "3.12.16",
+  "system": "Windows",
+  "mcp_sdk": "1.30.0",
+  "valid_responses": 240,
+  "provider_attempts": 0,
+  "p50_ms": 6.963,
+  "p95_ms": 10.771,
+  "max_ms": 16.634,
+  "passes_p95_1500_ms": true,
+  "routes": {
+    "audit_only": 118,
+    "research_review": 122,
+    "abstain": 0
+  }
+}

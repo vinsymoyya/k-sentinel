@@ -8,6 +8,8 @@ An open, CPU-reproducible benchmark of measurement-blind errors, hidden Fourier 
 
 **v0.3.0 real-MRI extension:** 180 actual M4Raw acquisitions from 100 participant-disjoint healthy volunteers; T2/FLAIR contrast, actual repeats, motion-risk cohorts, native four-coil reconstruction, retrospective sampling variations and natural reference-error cases. [Read the addendum](research/real-acquisition/REPORT.md) | [PDF](output/pdf/k-sentinel-real-acquisition-addendum.pdf) | [Completed Kaggle experiment](https://www.kaggle.com/code/vinsymoyya/k-sentinel-real-mri-variations-and-failures) | [Real-MRI pilot weights](https://www.kaggle.com/models/vinsymoyya/k-sentinel/pyTorch/m4raw-pilot/1) | [Protocol and manifest](research/real-acquisition/PROTOCOL.md).
 
+The [Audit Assurance tool](research/assurance/README.md) exposes research audit explanations through Python, a CLI and MCP. Its 90-day shadow study includes real-acquisition replay, a judge checked against public human ratings, adversarial fixtures and a documented rollout hold.
+
 Fine-tuning did not outperform the frozen CNN in the primary condition (mean RSS reference NRMSE 0.31023 versus 0.30943). Only one primary high-error event occurred. In the preplanned FLAIR/R4 secondary condition, both high-reference-error cases were unflagged. Source references contain noise/artifacts; these are not disease or clinician-reviewed focal-feature labels. M4Raw is CC BY 4.0, separate from the older CC0 synthetic data.
 
 The original **45** contracts remain, with **12 additional real-acquisition contracts**, all passing without skips on hosted GitHub and Kaggle. Independent real-run verification reconciles 2,880 rows, 36 calibration strata and 90 reported groups. [Verification evidence](validation/real-acquisition-verification.json).
@@ -18,7 +20,34 @@ The original **45** contracts remain, with **12 additional real-acquisition cont
 
 [Read the paper](output/pdf/k-sentinel-preprint.pdf) · [45-check catalogue](VALIDATION.md) · [Kaggle workflow](KAGGLE.md) · [Market analysis](research/MARKET_ANALYSIS.md) · [Protocol](RESEARCH_PROTOCOL.md) · [Full results](results/main/summary.json) · [Contribute](CONTRIBUTING.md)
 
-![Audits reveal some errors and miss others](assets/audit_detection.png)
+## How K-Sentinel works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/workflow@2x.png">
+  <img src="assets/readme/workflow.light@2x.png" alt="Initial MRI samples feed the reconstruction. The frozen candidate and independent audit samples feed the calibrated Fourier audit. Audit Assurance uses the result and acquisition context to explain, route for research review, or abstain.">
+</picture>
+
+The reconstruction sees only the initial k-space columns. After it is frozen, the audit compares its predictions with the held-out columns using matched calibration. The [Audit Assurance tool](research/assurance/README.md) uses the audit output and acquisition context to return a cited explanation and a research route.
+
+### Watch the measurement audit
+
+![Five-frame synthetic example showing initial k-space, zero-filled reconstruction, hidden audit columns, a detected error on an audit column, and a missed error outside both sets](assets/readme/fourier-audit.gif)
+
+The teaching example uses 16 initial and four independent audit columns. Both controlled errors preserve the initial measurements. The example flags the error that overlaps an audit column and misses the error outside both sampled sets. Signed error panels use their own display scale.
+
+### Watch the review routing
+
+![Three-frame example showing an unchanged unflagged audit value producing audit explanation for T2, research review for the documented FLAIR R4 setting, and abstention with unknown calibration](assets/readme/assurance-routing.gif)
+
+The same unflagged p-value produces different routes as context changes. Default serving is local. The [participant-disjoint results](research/assurance/INDEPENDENT_RESULTS.md) show why MRI rollout remains on hold.
+
+### See a real acquisition failure
+
+![Two published M4Raw FLAIR R4 cases with unflagged high reference error, showing the source reconstruction, CNN outputs and absolute RSS difference](assets/real-acquisition/flair_unflagged_high_error.png)
+
+The two rows are actual FLAIR acquisitions from the released exploratory study. The right-hand panels show absolute image differences against the all-available source reference. See the [case analysis and M4Raw attribution](research/real-acquisition/REPORT.md#largest-unflagged-reference-errors).
+
+[Editable workflow diagrams](assets/readme/workflow.light.svg) · [Regenerate the animations](scripts/build_readme_animations.py) with the `figures` and `paper` extras.
 
 ## Original synthetic experiment (v0.1.0)
 
@@ -35,6 +64,8 @@ At **four additional Cartesian columns**, selected from 48 initially unacquired 
 The oracle is **not deployable**. Its result must not be presented as the trained model's result. Audit-aware errors evade the measurement test and receive the same decisions as their clean counterparts. Native CNN error substantially weakens sensitivity to additional controlled error. Fusing the same audit measurements for every CNN case outperformed the tested selective fusion rule. These limitations are part of the result.
 
 The four-column audit raises sampling from 16/64 to 20/64 columns: a **25% increase over the initial sample count**. This is not a measured scan-time result. All thresholds, intervals, per-seed rates and policy errors are in the paper and machine-readable results.
+
+![Controlled error detection and clean flag rates from the synthetic benchmark](assets/audit_detection.png)
 
 ## Try the synthetic benchmark on a CPU
 

@@ -18,9 +18,12 @@ learned = ["torch>=2.2,<3"]
 real = ["h5py>=3.10,<4", "requests>=2.31,<3"]
 figures = ["matplotlib>=3.9,<4"]
 paper = ["reportlab>=4,<5", "Pillow>=10", "pypdf>=5"]
+mcp = ["mcp>=1.20,<2; python_version >= '3.11'"]
 
 [project.scripts]
 k-sentinel = "ksentinel.benchmark:main"
+k-sentinel-assurance = "ksentinel.assurance.cli:main"
+k-sentinel-mcp = "ksentinel.assurance.mcp_server:main"
 
 [project.urls]
 Repository = "https://github.com/vinsymoyya/k-sentinel"
